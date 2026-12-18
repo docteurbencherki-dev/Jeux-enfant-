@@ -17,6 +17,7 @@ import {
   type PlayerSettings,
   type TurnMode,
 } from '../game/players';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface SettingsModalProps {
   open: boolean;
@@ -147,6 +148,8 @@ export function SettingsModal({
 
         {/* Scrollable body */}
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 py-4 sm:px-6 sm:py-5">
+          <PWAInstallButton language={language} />
+
           {/* Section 1: Turn Mode */}
           <div className="flex flex-col gap-2">
             <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#5E5248]">

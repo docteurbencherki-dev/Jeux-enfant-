@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="أرقامي">
+  <rect width="512" height="512" rx="112" fill="#FAF7F0" />
+  <rect x="44" y="44" width="424" height="424" rx="96" fill="#269B56" />
+  <rect x="74" y="74" width="364" height="364" rx="76" fill="#EA701A" />
+  <rect x="108" y="108" width="296" height="296" rx="56" fill="#269B56" />
+  <circle cx="176" cy="176" r="16" fill="#F8D24A" />
+  <circle cx="338" cy="184" r="18" fill="none" stroke="#60A5FA" stroke-width="11" />
+  <circle cx="168" cy="316" r="17" fill="none" stroke="#60A5FA" stroke-width="11" />
+  <circle cx="342" cy="336" r="14" fill="#F8D24A" />
+  <path d="M250 164c-10 0-19 4-26 11l-34 32c-10 9-10 25-1 35 9 10 25 10 35 1l10-9v95h-22c-14 0-25 11-25 25s11 25 25 25h96c14 0 25-11 25-25s-11-25-25-25h-24V189c0-14-11-25-25-25h-9z" fill="#FFFFFF" />
+</svg>

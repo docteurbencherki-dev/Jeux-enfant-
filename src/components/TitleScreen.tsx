@@ -14,7 +14,7 @@ import { formatNumberDigit } from '../game/stateLogic';
 import { ShapeSvg } from './ShapeSvg';
 import { VehicleSvg } from './VehicleSvg';
 
-const TITLE_BG_SRC = '/src/assets/images/playroom_title_bg_1797613751176.jpg';
+import titleBgSrc from '../assets/images/playroom_title_bg_1797613751176.jpg';
 
 interface TitleScreenProps {
   language: LanguageMode;
@@ -96,7 +96,7 @@ export function TitleScreen({
     <main className="relative flex h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[#FAF7F0] px-5 py-5">
       {/* Illustrated watercolor storybook backdrop */}
       <img
-        src={TITLE_BG_SRC}
+        src={titleBgSrc}
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"

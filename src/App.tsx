@@ -76,6 +76,7 @@ import {
   saveScript,
   saveStars,
 } from './utils/storage';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { SettingsModal } from './components/SettingsModal';
 import { TitleScreen } from './components/TitleScreen';
 import { TopBar } from './components/TopBar';
@@ -939,6 +940,7 @@ export default function App() {
           onChange={handlePlayerSettingsChange}
           onClose={() => setSettingsOpen(false)}
         />
+        <OfflineIndicator language={language} />
       </>
     );
   }
@@ -1227,6 +1229,7 @@ export default function App() {
         onChange={handlePlayerSettingsChange}
         onClose={() => setSettingsOpen(false)}
       />
+      <OfflineIndicator language={language} />
     </div>
   );
 }
