@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import type { SpeechPhrase } from '../game/stateLogic';
 
 let sharedCtx: AudioContext | null = null;
@@ -189,6 +191,12 @@ function clearSpeechTimers(): void {
 export function stopSpeaking(): void {
   speechToken += 1;
   clearSpeechTimers();
+  if (Capacitor.isNativePlatform()) {
+    TextToSpeech.stop().catch(() => {
+      // Ignore native TTS stop errors
+    });
+    return;
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();
@@ -244,6 +252,42 @@ export function speakPhrases(
   }
 
   const currentToken = speechToken;
+
+  // Inside Capacitor Android/iOS APK, use the device's native TTS engine
+  // because WebView's window.speechSynthesis is often missing or silent.
+  if (Capacitor.isNativePlatform()) {
+    const speakNativeIndex = async (idx: number): Promise<void> => {
+      if (currentToken !== speechToken) return;
+      if (idx >= phrases.length) {
+        callbacks?.onEnd?.();
+        return;
+      }
+      const phrase = phrases[idx];
+      callbacks?.onStart?.(phrase.langCode);
+      try {
+        await TextToSpeech.speak({
+          text: phrase.text,
+          lang: phrase.langCode,
+          rate: phrase.langCode.startsWith('ar') ? 0.85 : 0.88,
+          pitch: 1.05,
+          volume: 1.0,
+        });
+      } catch {
+        // Ignore missing voice errors so the UI pulse finishes cleanly
+      }
+      if (currentToken !== speechToken) return;
+      if (idx + 1 < phrases.length) {
+        pauseBetweenTimer = window.setTimeout(() => {
+          void speakNativeIndex(idx + 1);
+        }, 180);
+      } else {
+        callbacks?.onEnd?.();
+      }
+    };
+    void speakNativeIndex(0);
+    return;
+  }
+
   const hasSpeech =
     typeof window !== 'undefined' && 'speechSynthesis' in window;
 

@@ -2,29 +2,30 @@
 
 لعبة تعليمية ثنائية اللغة (عربي / إنجليزي) للأطفال لتعلم **الأرقام (0–9)**، **الحروف (أ–ي و A–Z)**، **الألوان**، **الأشكال**، و**وسائل النقل** مع نطق صوتي وتناوب أسئلة بأسماء الأطفال وإعدادات مخصصة.
 
-## التشغيل والنشر على GitHub Pages
+## تحميل التطبيق بصيغة Android APK (بدون حاسوب ولا Android Studio)
 
-يحتوي المشروع الآن على كل الملفات اللازمة للبناء والنشر كتطبيق ويب قابل للتثبيت (PWA) يعمل حتى بدون إنترنت:
+المشروع مجهّز الآن بـ **Capacitor** ونطق صوتي أصلي للهاتف (`@capacitor-community/text-to-speech`) وملف بناء تلقائي:
+- `.github/workflows/build-android.yml` — يبني ملف **`arqami-android.apk`** تلقائياً داخل GitHub مع كل رفع (`push`) وينشره مباشرة في صفحة **Releases**.
+- `capacitor.config.json` — إعدادات تطبيق الأندرويد (`أرقامي`).
+- `scripts/configure-android.mjs` — يضبط اسم التطبيق بالعربية، صلاحية النطق الصوتي لأندرويد 11+، وأيقونات التطبيق.
 
-- `.github/workflows/deploy.yml` — يبني المشروع تلقائياً وينشره على GitHub Pages عند كل رفع (`push`).
-- `public/icon.svg` وأيقونات PNG (`pwa-192x192.png`, `pwa-512x512.png`, `pwa-maskable-512x512.png`, `apple-touch-icon.png`).
-- إعداد `vite-plugin-pwa` مع مسار نسبي (`base: './'`) ليعمل داخل رابط المستودع على GitHub بدون صور أو ملفات مكسورة.
+### كيف تنزّل ملف الـ APK على هاتفك؟
+1. ارفع هذه التحديثات إلى مستودع GitHub.
+2. افتح تبويب **Actions** وانتظر حتى ينتهي تشغيل **Build Android APK** (حوالي 3–5 دقائق في المرة الأولى).
+3. ادخل إلى صفحة **Releases** في المستودع من هاتفك الأندرويد وحمّل ملف **`arqami-android.apk`** مباشرة، ثم اضغط عليه للتثبيت.
 
-### خطوات التفعيل على GitHub:
-1. ارفع التحديثات الجديدة إلى مستودع GitHub.
-2. افتح المستودع ثم ادخل إلى **Settings → Pages**.
-3. تحت **Build and deployment → Source** اختر **GitHub Actions**.
-4. انتظر دقيقة حتى يكتمل تشغيل الـ Action في تبويب **Actions**، وسيظهر رابط التطبيق المباشر في صفحة **Settings → Pages**.
+> **ملاحظة:** إذا لم يظهر زر التنزيل في المرة الأولى، تأكد في إعدادات المستودع من **Settings → Actions → General → Workflow permissions** أن خيار **Read and write permissions** مفعّل.
 
-## تثبيت اللعبة كتطبيق على الهاتف
-- **Android / Chrome:** افتح رابط GitHub Pages واضغط على زر **تثبيت التطبيق** داخل **الإعدادات** (أو من قائمة المتصفح «تثبيت التطبيق»).
-- **iPhone / Safari:** افتح الرابط واضغط على **مشاركة ← إضافة إلى الشاشة الرئيسية**.
-- **تحويلها لاحقاً إلى APK:** يمكنك إدخال رابط GitHub Pages مباشرة في [PWABuilder](https://www.pwabuilder.com/) للحصول على حزمة Android، أو تغليف مجلد `dist/` باستخدام Capacitor.
+## نسخة الويب (GitHub Pages)
+يبقى ملف `.github/workflows/deploy.yml` متوفراً إذا أردت تشغيل اللعبة أيضاً على المتصفح أو iPhone:
+- من **Settings → Pages → Source** اختر **GitHub Actions**.
+- على iPhone افتح الرابط بـ Safari ثم **مشاركة ← إضافة إلى الشاشة الرئيسية**.
 
-## التطوير المحلي (Local Development)
+## التطوير المحلي
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run dev
 npm run build
+npm run cap:sync
 ```

@@ -1,0 +1,12 @@
+{
+  "appId": "com.arqami.kidsgame",
+  "appName": "أرقامي",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#FAF7F0",
+    "allowMixedContent": false
+  }
+}
