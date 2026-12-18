@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arabic: "Baloo Bhaijaan 2", system-ui, sans-serif;
+  --font-latin: "Fredoka", "Baloo Bhaijaan 2", system-ui, sans-serif;
+  --color-cream: #FAF7F0;
+  --color-warm-ink: #2C241E;
+  --color-warm-muted: #6E6259;
+  --color-warm-border: #E8DFD3;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: #FAF7F0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-arabic {
+  font-family: "Baloo Bhaijaan 2", system-ui, sans-serif;
+}
+
+.font-latin {
+  font-family: "Fredoka", "Baloo Bhaijaan 2", system-ui, sans-serif;
+}
+
+/* Tactile wooden-block bounce on tap */
+@keyframes toy-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.1, 0.92);
+  }
+  58% {
+    transform: scale(0.96, 1.05);
+  }
+  82% {
+    transform: scale(1.02, 0.99);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-toy-pop {
+  animation: toy-pop 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gentle color splash ring */
+@keyframes color-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-color-ripple {
+  animation: color-ripple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Sound ring pulse when speaking */
+@keyframes sound-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+.animate-sound-pulse {
+  animation: sound-pulse 720ms ease-in-out infinite;
+}
+
+/* Gentle float for decorative number blocks on title screen */
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(calc(var(--float-rot, 0deg) + 2deg));
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float var(--float-dur, 4.2s) ease-in-out infinite;
+}
+
+/* Friendly shake on wrong quiz guess */
+@keyframes soft-wobble {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px) rotate(-2deg);
+  }
+  45% {
+    transform: translateX(8px) rotate(2deg);
+  }
+  70% {
+    transform: translateX(-4px) rotate(-1deg);
+  }
+  88% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-soft-wobble {
+  animation: soft-wobble 380ms ease-in-out;
+}
+
+/* Particle burst */
+@keyframes particle-fly {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.5) rotate(0deg);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+.animate-particle-fly {
+  animation: particle-fly 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes count-dot-in {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-count-dot {
+  animation: count-dot-in 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toy-pop,
+  .animate-color-ripple,
+  .animate-sound-pulse,
+  .animate-gentle-float,
+  .animate-soft-wobble,
+  .animate-particle-fly,
+  .animate-count-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "أرقامي · My Numbers",
+  "description": "A playful bilingual Arabic and English kids game for learning numbers 0 to 9 with spoken pronunciation and customizable number colors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
